@@ -52,3 +52,50 @@ def test_compute_overlap_time():
     ]
 
     assert result == expected
+
+
+def test_compute_overlap_time_no_overlap():
+    range1 = [
+        ("2010-01-12 10:00:00", "2010-01-12 11:00:00")
+    ]
+
+    range2 = [
+        ("2010-01-12 12:00:00", "2010-01-12 13:00:00")
+    ]
+
+    expected = []
+
+    assert compute_overlap_time(range1, range2) == expected
+
+
+def test_compute_overlap_time_multiple_intervals():
+    range1 = [
+        ("2010-01-12 10:00:00", "2010-01-12 11:00:00"),
+        ("2010-01-12 12:00:00", "2010-01-12 13:00:00")
+    ]
+
+    range2 = [
+        ("2010-01-12 10:30:00", "2010-01-12 11:30:00"),
+        ("2010-01-12 12:15:00", "2010-01-12 12:45:00")
+    ]
+
+    expected = [
+        ("2010-01-12 10:30:00", "2010-01-12 11:00:00"),
+        ("2010-01-12 12:15:00", "2010-01-12 12:45:00")
+    ]
+
+    assert compute_overlap_time(range1, range2) == expected
+
+
+def test_compute_overlap_time_exact_boundary():
+    range1 = [
+        ("2010-01-12 10:00:00", "2010-01-12 11:00:00")
+    ]
+
+    range2 = [
+        ("2010-01-12 11:00:00", "2010-01-12 12:00:00")
+    ]
+
+    expected = []
+
+    assert compute_overlap_time(range1, range2) == expected
