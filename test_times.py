@@ -1,5 +1,6 @@
-
+import pytest 
 from times import time_range, compute_overlap_time
+
 
 
 def test_time_range():
@@ -99,3 +100,10 @@ def test_compute_overlap_time_exact_boundary():
     expected = []
 
     assert compute_overlap_time(range1, range2) == expected
+
+def test_time_range_backwards():
+    with pytest.raises(ValueError, match="end_time must not be before start_time"):
+        time_range(
+            "2010-01-12 12:00:00",
+            "2010-01-12 10:00:00"
+        )
